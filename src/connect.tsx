@@ -1,7 +1,7 @@
 import * as React from "react";
 import { ConnectWallet, useChain } from "@thirdweb-dev/react";
 import { Config } from "consts/config";
-import { useAlertConnected, useConnection, useDebug, useTokensWallets } from "hooks";
+import { useAlertConnected, useConnection, useTokensWallets } from "hooks";
 import { Claim } from "./claim";
 import { ClaimType } from "types";
 import { ChainContext } from "context";
@@ -36,11 +36,9 @@ const ConnectWalletButton = React.memo(
 
 export default function Connect({ permiter }: { permiter: boolean }) {
   const { tokens, setChainId } = React.useContext(ChainContext);
-  const { address, balance, network, status, symbol } = useConnection();
+  const { address, balance, status } = useConnection();
   const chain = useChain();
   // Messaging removed
-
-  useDebug({ address, balance, network, status, symbol, chain });
   useAlertConnected(status);
   useTokensWallets();
 

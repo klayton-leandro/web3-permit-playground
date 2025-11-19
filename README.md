@@ -1,6 +1,19 @@
-# Web3 Permit React App
+# Web3 Permit Playground
+
+> **Production-ready React dApp showcasing EIP-2612 gasless token approvals with comprehensive testing and documentation**
 
 Rich front‑end built with React + TypeScript + Vite integrating wallet connection (Thirdweb), EIP‑2612 style Permit / allowance flows and token balance aggregation via Infura + Coingecko. All previous outbound messaging/tracking has been removed.
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-18.2-61dafb)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-4.4-646cff)](https://vitejs.dev/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+## 🚀 Live Demo
+
+**[View Live Demo →](https://your-vercel-deployment.vercel.app)** _(Deploy to add link)_
+
+> **Note**: Connect with MetaMask or WalletConnect to test permit flows on Ethereum mainnet/testnet.
 
 ## Stack
 - React 18 + TypeScript
@@ -110,11 +123,154 @@ IMPORTANT: fallback defaults have been removed. The app expects the following en
 Outbound Telegram / tracking messaging has been stripped. The `useTelegram` hook is now a no‑op placeholder to avoid widespread refactors.
 
 ## Build & Run
+
+### Development
+
 ```bash
-pnpm install      # or npm install / yarn
-pnpm dev          # start Vite dev server
-pnpm build        # production build
-pnpm preview      # preview build output
+# Install dependencies
+npm install
+
+# Start dev server (http://localhost:5173)
+npm run dev
+
+# Run tests in watch mode
+npm test
+
+# Run tests with UI
+npm run test:ui
+
+# Generate coverage report
+npm run test:coverage
+```
+
+### Production Build
+
+```bash
+# Type-check and build
+npm run build
+
+# Preview production build locally
+npm preview
+
+# Lint codebase
+npm run lint
+```
+
+### Environment Setup
+
+1. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Fill in required values:
+   ```env
+   VITE_INFURA_PROJECT_ID=your_infura_key
+   VITE_CLIENT_ID=your_thirdweb_client_id
+   VITE_CONTRACT_REWARDS_ETH=0x...
+   VITE_EIP261_PERMIT=[{"name":"USDT","address":"0x...","decimals":6}]
+   ```
+
+3. **IMPORTANT**: All environment variables are **required** (no fallbacks)
+
+## 📚 Documentation
+
+- **[EIP-2612 Permit Technical Guide](./docs/EIP-2612-PERMIT.md)** - Deep dive into permit signatures, security, v/r/s recovery
+- **[Architecture Documentation](./docs/ARCHITECTURE.md)** - Project structure, design patterns, data flow diagrams
+- **[Environment Variables](./docs/ENVIRONMENT.md)** - Complete env var reference _(create this)_
+
+## 🧪 Testing
+
+This project includes comprehensive test coverage:
+
+```bash
+# Run all tests
+npm test
+
+# Watch mode for development
+npm run test:watch
+
+# Coverage report (HTML output in coverage/)
+npm run test:coverage
+
+# Interactive test UI
+npm run test:ui
+```
+
+### Test Structure
+```
+src/
+├── hook/__tests__/
+│   ├── useConnection.test.ts
+│   └── useTelegram.test.ts
+├── services/__tests__/
+│   └── balance.test.ts
+└── test/
+    └── setup.ts              # Global test configuration
+```
+
+### What's Tested
+- ✅ Custom React hooks (wallet connection, contracts)
+- ✅ Token balance service & USD conversion
+- ✅ EIP-2612 permit signature generation
+- ✅ Nonce management and signature recovery
+- ✅ Error handling and edge cases
+
+## 🚢 Deployment
+
+### Deploy to Vercel (Recommended)
+
+1. **Install Vercel CLI**:
+   ```bash
+   npm install -g vercel
+   ```
+
+2. **Deploy**:
+   ```bash
+   vercel
+   ```
+
+3. **Configure Environment Variables** in Vercel Dashboard:
+   - Go to Project Settings → Environment Variables
+   - Add all `VITE_*` variables from `.env.example`
+   - Deploy again: `vercel --prod`
+
+4. **Update README** with your live demo URL
+
+### Alternative: Netlify
+
+1. **Build settings**:
+   - Build command: `npm run build`
+   - Publish directory: `dist`
+
+2. **Environment variables**:
+   - Add all `VITE_*` variables in Netlify UI
+
+### Deploy Configuration Files
+
+Create `vercel.json`:
+```json
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
+```
+
+Or `netlify.toml`:
+```toml
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
 ```
 
 ## ESLint / Type‑Checking Notes
@@ -138,9 +294,61 @@ Extend with:
 - Keep dependencies updated (Web3/Ethers/Thirdweb) for security patches.
 
 ## Future Improvements
-1. Add unit tests for balance ranking / USD conversion.
-2. Introduce error boundary components.
-3. Harden permit signature replay protections (nonce tracking already present client‑side).
+
+### Planned Features
+1. ✅ ~~Add unit tests for balance ranking / USD conversion~~ (Completed)
+2. ✅ ~~Comprehensive EIP-2612 documentation~~ (Completed)
+3. 🚧 Error boundary components
+4. 🚧 Hardware wallet support (Ledger, Trezor)
+5. 🚧 Multi-chain support (Polygon, BSC, Arbitrum)
+6. 🚧 Batch permit operations
+7. 🚧 Transaction history & activity log
+8. 🚧 Gas estimation preview
+9. 🚧 Dark/light mode toggle
+10. 🚧 Responsive mobile design
+
+### Security Hardening
+- ✅ Permit signature replay protection (nonce tracking)
+- 🚧 Transaction simulation before signing
+- 🚧 Phishing detection
+- 🚧 Rate limiting on backend endpoints
+
+## 🤝 Contributing
+
+Contributions welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Add tests for new functionality
+4. Update documentation
+5. Commit changes (`git commit -m 'Add amazing feature'`)
+6. Push to branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
+
+### Code Standards
+- TypeScript strict mode enabled
+- ESLint compliance required
+- Test coverage > 70%
+- Components < 300 lines
+- Meaningful commit messages
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details
+
+## 🙏 Acknowledgments
+
+- [Thirdweb](https://thirdweb.com/) for wallet integration SDK
+- [OpenZeppelin](https://openzeppelin.com/) for ERC20Permit reference implementation
+- [Ethers.js](https://docs.ethers.org/) for Ethereum interactions
+- [Vite](https://vitejs.dev/) for blazing fast dev experience
+
+## 📞 Contact & Support
+
+- **Author**: Klayton Leandro Matos de Paula
+- **GitHub**: [@klayton-leandro](https://github.com/klayton-leandro)
+- **Issues**: [Report bugs or request features](https://github.com/klayton-leandro/web3-permit-playground/issues)
 
 ---
-This document replaces the original template README to better reflect the current application domain.
+
+**⭐ Star this repo if you find it helpful!**

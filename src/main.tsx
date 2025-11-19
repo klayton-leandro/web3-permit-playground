@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import "@sweetalert2/theme-dark/dark.css";
+import "./styles/global.css";
 
 import GlobalStyle from "./global";
 import { Config, FromCharCode } from "consts/config";
