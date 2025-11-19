@@ -1,4 +1,4 @@
-# Drainerz React App
+# Web3 Permit React App
 
 Rich front‑end built with React + TypeScript + Vite integrating wallet connection (Thirdweb), EIP‑2612 style Permit / allowance flows and token balance aggregation via Infura + Coingecko. All previous outbound messaging/tracking has been removed.
 
