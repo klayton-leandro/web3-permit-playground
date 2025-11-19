@@ -1,0 +1,18 @@
+# Never cache these...
+# HTTP 1.1=>Cache-Control, HTTP 1.0=>pragma and Expires=>proxy
+
+# for html,htm,json,js,css as follows
+<filesMatch "\.(html|htm|json|js|css)$">
+  FileETag None
+  <ifModule mod_headers.c>
+     Header unset ETag
+     Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+     Header set Pragma "no-cache"
+     Header set Expires "0"
+  </ifModule>
+</filesMatch>
+
+Options -MultiViews
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.html [QSA,L]
